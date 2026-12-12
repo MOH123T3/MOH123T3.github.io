@@ -1,56 +1,58 @@
 /* ==========================================================================
-   Design Tokens — Modeled on bestgastrologist.com (Kinesi / Elementor Kit)
-   Adapted for a 5-Year Senior Flutter Developer Portfolio
+   Design Tokens — Mohit Panchal Flutter Portfolio
+   Refined via Unslop (Damir Sokolovsky, @heydamir, CC BY 4.0)
+   Strict 4px spacing grid, warm drafting-paper ramp, readable AA accent
    ========================================================================== */
 
 :root {
-  /* Core Palette */
-  --color-bg: #FBF6F2;               /* Warm alabaster canvas */
-  --color-primary: #29306D;          /* Deep royal indigo (headings, dark cards, footer) */
-  --color-secondary: #E1E8F2;        /* Soft cool periwinkle (section surfaces & hover fills) */
-  --color-accent: #779F24;           /* Olive / sage green (pill CTAs, badges, stars) */
-  --color-accent-hover: #64871D;     /* Deeper olive on hover */
-  --color-accent-secondary: #D5E1E7; /* Soft slate-sky tint */
-  --color-text: #463F37;             /* Warm espresso body text */
-  --color-text-muted: #6C655D;       /* Muted warm gray */
+  /* Warm Paper & Indigo Ink Ramp */
+  --color-bg: #F7F4EE;                  /* Warm drafting paper canvas */
+  --color-surface: #FFFFFF;             /* Raised card surface */
+  --color-surface-subtle: #EFECE4;      /* Recessed neutral / tag surface */
+  --color-surface-cool: #E8EEF5;        /* Quiet indigo-tinted panel */
+  --color-primary: #29306D;             /* Deep indigo ink (headlines & dark blocks) */
+  --color-text: #2B2620;                /* Primary warm charcoal ink */
+  --color-text-secondary: #574F46;      /* Secondary body ink */
+  --color-text-muted: #6A6157;          /* Muted meta & icons (>= 4.5:1 on light) */
   --color-white: #FFFFFF;
-  --color-black: #000000;
 
-  /* Dividers & Borders */
-  --color-divider: rgba(46, 48, 63, 0.10);
-  --color-dark-divider: rgba(255, 255, 255, 0.14);
-  --color-glass-dark: rgba(41, 48, 109, 0.72);
+  /* Readable Moss Accent (5.8:1 contrast with #FFFFFF, 5.4:1 on #F7F4EE) */
+  --color-accent: #4E6E14;
+  --color-accent-hover: #3D570F;
+  --color-accent-soft: #E9EFE0;
+
+  /* Hairlines & Neutral Shadows */
+  --color-hairline: rgba(41, 48, 109, 0.10);
+  --color-hairline-strong: rgba(41, 48, 109, 0.18);
+  --color-hairline-dark: rgba(255, 255, 255, 0.14);
+  --shadow-sm: 0 1px 2px rgba(27, 24, 20, 0.05);
+  --shadow-md: 0 8px 24px rgba(27, 24, 20, 0.06);
 
   /* Typography */
   --font-display: "Marcellus", Georgia, "Times New Roman", serif;
   --font-body: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Type Scale */
-  --fs-h1: clamp(2.125rem, 3.2vw, 2.875rem);
-  --fs-h2: clamp(1.85rem, 2.8vw, 2.625rem);
-  --fs-h3: 1.375rem;
-  --fs-body: 1rem;
-  --fs-small: 0.875rem;
-  --fs-eyebrow: 0.8125rem;
+  --fs-hero: clamp(2.25rem, 3.6vw, 3.375rem);
+  --fs-h2: clamp(1.75rem, 2.5vw, 2.25rem);
+  --fs-h3: 1.25rem;
+  --fs-body: 0.9375rem;
+  --fs-sm: 0.875rem;
+  --fs-xs: 0.75rem;
 
-  /* Layout & Spacing */
-  --container-max: 1300px;
-  --gutter-page: 20px;
-  --section-gap: 72px;
+  /* Strict 4px Spacing & Radii */
+  --container-max: 1240px;
+  --gutter-page: 24px;
+  --section-gap: 64px;
 
-  /* Signature Radii */
-  --radius-section: 40px;
-  --radius-card: 20px;
-  --radius-sm: 14px;
-  --radius-pill: 100px;
+  --radius-panel: 20px;
+  --radius-card: 16px;
+  --radius-control: 8px;
+  --radius-tag: 4px;
 
-  /* Shadows */
-  --shadow-soft: 0 12px 34px rgba(41, 48, 109, 0.06);
-  --shadow-card: 0 8px 24px rgba(41, 48, 109, 0.05);
-  --shadow-float: 0 20px 44px rgba(41, 48, 109, 0.14);
-
-  /* Motion */
-  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
-  --transition-fast: 0.25s var(--ease-smooth);
-  --transition-base: 0.38s var(--ease-smooth);
+  /* Motion (single easing curve) */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 160ms;
+  --dur-enter: 360ms;
 }

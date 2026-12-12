@@ -2,42 +2,43 @@
   const data = window.PORTFOLIO_DATA;
   if (!data) return;
 
+  const STROKE = `width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"`;
+  const ICON_ARROW = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>`;
+  const ICON_EXTERNAL = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>`;
+  const ICON_CHECK = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>`;
+
   const ICONS = {
-    smartphone: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M11 18h2"/></svg>`,
-    layers: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>`,
-    sparkles: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 3 1.9 4.6L18.5 9.5l-4.6 1.9L12 16l-1.9-4.6L5.5 9.5l4.6-1.9L12 3Z"/><path d="M19 16v4M17 18h4"/></svg>`,
-    cloud: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
-    cpu: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>`,
-    rocket: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/></svg>`,
-    gauge: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg>`,
-    refresh: `<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`
+    smartphone: `<svg ${STROKE}><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M12 18h.01"/></svg>`,
+    layers: `<svg ${STROKE}><path d="m12 2 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg>`,
+    shield: `<svg ${STROKE}><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>`,
+    database: `<svg ${STROKE}><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M3 5v14a9 3 0 0 0 18 0V5"/><path d="M3 12a9 3 0 0 0 18 0"/></svg>`,
+    sliders: `<svg ${STROKE}><line x1="4" x2="4" y1="21" y2="14"/><line x1="4" x2="4" y1="10" y2="3"/><line x1="12" x2="12" y1="21" y2="12"/><line x1="12" x2="12" y1="8" y2="3"/><line x1="20" x2="20" y1="21" y2="16"/><line x1="20" x2="20" y1="12" y2="3"/><line x1="2" x2="6" y1="14" y2="14"/><line x1="10" x2="14" y1="8" y2="8"/><line x1="18" x2="22" y1="16" y2="16"/></svg>`,
+    check: `<svg ${STROKE}><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>`,
+    cloud: `<svg ${STROKE}><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z"/></svg>`,
+    refresh: `<svg ${STROKE}><path d="M3 12a9 9 0 0 1 15-6.7L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-15 6.7L3 16"/><path d="M3 21v-5h5"/></svg>`
   };
 
-  /* ------------------------------------------------------------------
-     1. Render Services (8 cards inside #E1E8F2 panel)
-  ------------------------------------------------------------------ */
+  /* 1. Render Capabilities */
   const servicesGrid = document.getElementById("servicesGrid");
   if (servicesGrid) {
     servicesGrid.innerHTML = data.services
       .map(
-        (svc, idx) => `
-      <article class="service-card reveal ${idx === 0 ? "is-featured" : ""}">
+        (svc) => `
+      <article class="service-card reveal">
         <div>
           <div class="service-card__icon" aria-hidden="true">${ICONS[svc.icon] || ICONS.smartphone}</div>
           <h3>${svc.title}</h3>
           <p>${svc.summary}</p>
         </div>
-        <button class="btn-link-accent" data-modal-type="service" data-id="${svc.id}">
-          Read More <span>→</span>
+        <button class="btn-text" data-modal-type="service" data-id="${svc.id}">
+          Details ${ICON_ARROW}
         </button>
       </article>`
       )
       .join("");
   }
 
-  /* ------------------------------------------------------------------
-     2. Render Filterable Projects
-  ------------------------------------------------------------------ */
+  /* 2. Render Filterable Repositories */
   const projectsGrid = document.getElementById("projectsGrid");
   const filterContainer = document.getElementById("projectFilters");
 
@@ -52,21 +53,25 @@
       .map(
         (proj) => `
       <article class="project-card">
-        <div class="project-card__cover" style="background:${proj.gradient};">
-          <span class="project-card__year">${proj.year}</span>
+        <div class="project-card__header">
+          <span class="project-card__meta">${proj.year}</span>
           <div class="project-card__metric">${proj.metric}</div>
         </div>
         <div class="project-card__body">
           <h3>${proj.title}</h3>
           <p>${proj.summary}</p>
           <div class="tech-chips">
-            ${proj.stack.map((t) => `<span class="tech-chip">${t}</span>`).join("")}
+            ${proj.stack.slice(0, 3).map((t) => `<span class="mono-tag">${t}</span>`).join("")}
           </div>
-          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px;">
-            <button class="btn-link-accent" data-modal-type="project" data-id="${proj.id}">
-              View Details <span>→</span>
+          <div class="project-card__actions">
+            <button class="btn-text" data-modal-type="project" data-id="${proj.id}">
+              Inspect ${ICON_ARROW}
             </button>
-            ${proj.repoUrl ? `<a href="${proj.repoUrl}" target="_blank" rel="noreferrer" style="font-size:0.85rem; font-weight:600; color:var(--color-primary);">GitHub Repo ↗</a>` : ""}
+            ${
+              proj.repoUrl
+                ? `<a href="${proj.repoUrl}" target="_blank" rel="noreferrer" class="repo-link">GitHub ${ICON_EXTERNAL}</a>`
+                : ""
+            }
           </div>
         </div>
       </article>`
@@ -86,9 +91,7 @@
     });
   }
 
-  /* ------------------------------------------------------------------
-     3. Render 5-Year Timeline
-  ------------------------------------------------------------------ */
+  /* 3. Render 5-Year Timeline */
   const timelineGrid = document.getElementById("timelineGrid");
   if (timelineGrid) {
     timelineGrid.innerHTML = data.timeline
@@ -97,16 +100,14 @@
       <article class="timeline-card reveal">
         <span class="timeline-card__period">${item.period}</span>
         <h3>${item.role}</h3>
-        <span class="timeline-card__company">${item.company}</span>
+        <span class="timeline-card__context">${item.context}</span>
         <p>${item.summary}</p>
       </article>`
       )
       .join("");
   }
 
-  /* ------------------------------------------------------------------
-     4. Render FAQs + Accordion Interaction
-  ------------------------------------------------------------------ */
+  /* 4. Render FAQ Accordion (Grid row transition — zero layout max-height animation) */
   const faqList = document.getElementById("faqList");
   if (faqList) {
     faqList.innerHTML = data.faqs
@@ -115,10 +116,12 @@
       <div class="faq-item ${idx === 0 ? "is-open" : ""}">
         <button class="faq-trigger" aria-expanded="${idx === 0 ? "true" : "false"}">
           <span>${faq.q}</span>
-          <span class="faq-trigger__icon" aria-hidden="true">+</span>
+          <svg class="faq-trigger__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
         </button>
-        <div class="faq-answer" style="${idx === 0 ? "max-height:260px;" : ""}">
-          <div class="faq-answer__inner">${faq.a}</div>
+        <div class="faq-answer">
+          <div class="faq-answer__inner">
+            <div class="faq-answer__text">${faq.a}</div>
+          </div>
         </div>
       </div>`
       )
@@ -128,65 +131,21 @@
       const trigger = e.target.closest(".faq-trigger");
       if (!trigger) return;
       const item = trigger.parentElement;
-      const answer = item.querySelector(".faq-answer");
       const isOpen = item.classList.contains("is-open");
 
       faqList.querySelectorAll(".faq-item").forEach((el) => {
         el.classList.remove("is-open");
         el.querySelector(".faq-trigger").setAttribute("aria-expanded", "false");
-        el.querySelector(".faq-answer").style.maxHeight = null;
       });
 
       if (!isOpen) {
         item.classList.add("is-open");
         trigger.setAttribute("aria-expanded", "true");
-        answer.style.maxHeight = answer.scrollHeight + "px";
       }
     });
   }
 
-  /* ------------------------------------------------------------------
-     5. Render Testimonials + Rotation Controls
-  ------------------------------------------------------------------ */
-  const testimonialsTrack = document.getElementById("testimonialsTrack");
-  let testimonialOffset = 0;
-
-  function renderTestimonials() {
-    if (!testimonialsTrack) return;
-    const len = data.testimonials.length;
-    const ordered = Array.from({ length: len }, (_, i) => data.testimonials[(i + testimonialOffset) % len]);
-    testimonialsTrack.innerHTML = ordered
-      .map(
-        (t) => `
-      <article class="testimonial-card">
-        <div>
-          <div class="rating-stars" aria-label="5 stars" style="margin-bottom:12px;">★★★★★</div>
-          <p class="testimonial-card__quote">“${t.quote}”</p>
-        </div>
-        <div class="testimonial-card__author">
-          <strong>${t.author}</strong>
-          <span>${t.role}</span>
-        </div>
-      </article>`
-      )
-      .join("");
-  }
-
-  renderTestimonials();
-
-  document.getElementById("prevTestimonial")?.addEventListener("click", () => {
-    testimonialOffset = (testimonialOffset - 1 + data.testimonials.length) % data.testimonials.length;
-    renderTestimonials();
-  });
-
-  document.getElementById("nextTestimonial")?.addEventListener("click", () => {
-    testimonialOffset = (testimonialOffset + 1) % data.testimonials.length;
-    renderTestimonials();
-  });
-
-  /* ------------------------------------------------------------------
-     6. Render Blog Articles
-  ------------------------------------------------------------------ */
+  /* 5. Render Engineering Notes */
   const blogGrid = document.getElementById("blogGrid");
   if (blogGrid) {
     blogGrid.innerHTML = data.blogs
@@ -197,24 +156,20 @@
           <div class="blog-card__meta">
             <span>${post.tag}</span>
             <span>·</span>
-            <span>${post.readTime}</span>
-            <span>·</span>
             <span>${post.date}</span>
           </div>
-          <h3 style="margin-top:10px; margin-bottom:12px;">${post.title}</h3>
-          <p style="color:var(--color-text-muted);">${post.excerpt}</p>
+          <h3>${post.title}</h3>
+          <p>${post.excerpt}</p>
         </div>
-        <button class="btn-link-accent" data-modal-type="blog" data-id="${post.id}">
-          Read Article <span>→</span>
+        <button class="btn-text" data-modal-type="blog" data-id="${post.id}">
+          Read note ${ICON_ARROW}
         </button>
       </article>`
       )
       .join("");
   }
 
-  /* ------------------------------------------------------------------
-     7. Shared Modal Handler (Service / Project / Blog)
-  ------------------------------------------------------------------ */
+  /* 6. Shared Detail Modal */
   const modalBackdrop = document.getElementById("detailModal");
   const modalBody = document.getElementById("modalBody");
   const closeModalBtn = document.getElementById("closeModal");
@@ -225,6 +180,7 @@
     modalBackdrop.classList.add("is-open");
     modalBackdrop.setAttribute("aria-hidden", "false");
     document.body.style.overflow = "hidden";
+    closeModalBtn?.focus();
   }
 
   function closeModal() {
@@ -244,37 +200,37 @@
       const svc = data.services.find((s) => s.id === id);
       if (!svc) return;
       openModal(`
-        <span class="eyebrow">ENGINEERING CAPABILITY</span>
+        <span class="section-label">Engineering capability</span>
         <h2 style="margin-bottom:12px;">${svc.title}</h2>
-        <p style="margin-bottom:20px;">${svc.summary}</p>
-        <div class="tech-chips" style="margin-bottom:22px;">
-          ${svc.stack.map((s) => `<span class="tech-chip">${s}</span>`).join("")}
+        <p style="color:var(--color-text-secondary); margin-bottom:16px;">${svc.summary}</p>
+        <div class="tech-chips">
+          ${svc.stack.map((s) => `<span class="mono-tag">${s}</span>`).join("")}
         </div>
-        <h3 style="margin-bottom:10px;">What This Includes</h3>
-        <ul style="display:grid; gap:10px; margin-bottom:24px;">
-          ${svc.details.map((d) => `<li style="display:flex; gap:10px;"><span class="check-badge">✓</span><span>${d}</span></li>`).join("")}
+        <h3 style="margin-bottom:12px;">Scope included</h3>
+        <ul class="modal-list">
+          ${svc.details.map((d) => `<li>${ICON_CHECK}<span>${d}</span></li>`).join("")}
         </ul>
-        <a href="#contact" class="btn-pill" id="modalContactCta">Discuss This Requirement →</a>
+        <a href="#contact" class="btn-primary" id="modalContactCta">Discuss requirement</a>
       `);
       document.getElementById("modalContactCta")?.addEventListener("click", closeModal);
     } else if (type === "project") {
       const proj = data.projects.find((p) => p.id === id);
       if (!proj) return;
       openModal(`
-        <span class="eyebrow">CASE STUDY · ${proj.year}</span>
+        <span class="section-label">${proj.year}</span>
         <h2 style="margin-bottom:8px;">${proj.title}</h2>
-        <p style="font-weight:700; color:var(--color-accent); margin-bottom:14px;">${proj.metric}</p>
-        <p style="margin-bottom:20px;">${proj.summary}</p>
-        <div class="tech-chips" style="margin-bottom:22px;">
-          ${proj.stack.map((s) => `<span class="tech-chip">${s}</span>`).join("")}
+        <p style="font-weight:500; color:var(--color-accent); margin-bottom:12px;">${proj.metric}</p>
+        <p style="color:var(--color-text-secondary); margin-bottom:16px;">${proj.summary}</p>
+        <div class="tech-chips">
+          ${proj.stack.map((s) => `<span class="mono-tag">${s}</span>`).join("")}
         </div>
-        <h3 style="margin-bottom:10px;">Key Engineering Highlights</h3>
-        <ul style="display:grid; gap:10px; margin-bottom:24px;">
-          ${proj.highlights.map((h) => `<li style="display:flex; gap:10px;"><span class="check-badge">✓</span><span>${h}</span></li>`).join("")}
+        <h3 style="margin-bottom:12px;">Implementation details</h3>
+        <ul class="modal-list">
+          ${proj.highlights.map((h) => `<li>${ICON_CHECK}<span>${h}</span></li>`).join("")}
         </ul>
         <div style="display:flex; flex-wrap:wrap; gap:12px;">
-          <a href="#contact" class="btn-pill" id="modalContactCta">Build Something Similar →</a>
-          ${proj.repoUrl ? `<a href="${proj.repoUrl}" target="_blank" rel="noreferrer" class="btn-pill btn-pill--outline">Open on GitHub ↗</a>` : ""}
+          <a href="#contact" class="btn-primary" id="modalContactCta">Discuss similar project</a>
+          ${proj.repoUrl ? `<a href="${proj.repoUrl}" target="_blank" rel="noreferrer" class="btn-secondary">Open on GitHub ${ICON_EXTERNAL}</a>` : ""}
         </div>
       `);
       document.getElementById("modalContactCta")?.addEventListener("click", closeModal);
@@ -282,9 +238,9 @@
       const post = data.blogs.find((b) => b.id === id);
       if (!post) return;
       openModal(`
-        <span class="eyebrow">${post.tag} · ${post.readTime} · ${post.date}</span>
-        <h2 style="margin-bottom:18px;">${post.title}</h2>
-        <div style="display:grid; gap:14px;">
+        <span class="section-label">${post.tag} · ${post.date}</span>
+        <h2 style="margin-bottom:16px;">${post.title}</h2>
+        <div style="display:grid; gap:12px; color:var(--color-text-secondary);">
           ${post.body.map((para) => `<p>${para}</p>`).join("")}
         </div>
       `);
@@ -299,18 +255,20 @@
     if (e.key === "Escape") closeModal();
   });
 
-  /* ------------------------------------------------------------------
-     8. Mobile Navigation Drawer
-  ------------------------------------------------------------------ */
+  /* 7. Mobile Navigation Drawer (Accessible focus return) */
   const mobileDrawer = document.getElementById("mobileDrawer");
   const openMenuBtn = document.getElementById("openMobileMenu");
   const closeMenuBtn = document.getElementById("closeMobileMenu");
 
   function setDrawer(open) {
     if (!mobileDrawer) return;
+    if (!open && mobileDrawer.contains(document.activeElement)) {
+      openMenuBtn?.focus();
+    }
     mobileDrawer.classList.toggle("is-open", open);
     mobileDrawer.setAttribute("aria-hidden", open ? "false" : "true");
     document.body.style.overflow = open ? "hidden" : "";
+    if (open) closeMenuBtn?.focus();
   }
 
   openMenuBtn?.addEventListener("click", () => setDrawer(true));
@@ -319,9 +277,7 @@
     link.addEventListener("click", () => setDrawer(false));
   });
 
-  /* ------------------------------------------------------------------
-     9. Contact Form Submission Feedback
-  ------------------------------------------------------------------ */
+  /* 8. Contact Form Feedback */
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
 
@@ -329,17 +285,15 @@
     e.preventDefault();
     const formData = new FormData(contactForm);
     const name = formData.get("name") || "there";
-    const type = formData.get("type") || "your project";
+    const type = formData.get("type") || "your inquiry";
     if (formFeedback) {
-      formFeedback.textContent = `Thanks, ${name}! Your inquiry for Mohit Panchal regarding "${type}" has been noted. You can also connect directly on LinkedIn or GitHub (@MOH123T3).`;
+      formFeedback.textContent = `Thanks, ${name}. Your inquiry for Mohit Panchal (${type}) is ready—reach out directly on LinkedIn or GitHub (@MOH123T3) for a fast reply.`;
       formFeedback.classList.add("is-visible");
     }
     contactForm.reset();
   });
 
-  /* ------------------------------------------------------------------
-     10. Scroll Reveal & Nav Active State
-  ------------------------------------------------------------------ */
+  /* 9. Single Entrance Reveal */
   const revealEls = document.querySelectorAll(".reveal");
   if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
@@ -351,43 +305,14 @@
           }
         });
       },
-      { threshold: 0.12 }
+      { threshold: 0.1 }
     );
     revealEls.forEach((el) => observer.observe(el));
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
   }
 
-  /* Animated Stat Counters */
-  const counterEls = document.querySelectorAll("[data-count]");
-  if (counterEls.length && "IntersectionObserver" in window) {
-    const counterObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (!entry.isIntersecting) return;
-          const el = entry.target;
-          const target = parseInt(el.dataset.count, 10);
-          const suffix = el.dataset.suffix || "";
-          const duration = 900;
-          const start = performance.now();
-          function tick(now) {
-            const progress = Math.min((now - start) / duration, 1);
-            const current = Math.round(progress * target);
-            el.textContent = current + suffix;
-            if (progress < 1) requestAnimationFrame(tick);
-          }
-          requestAnimationFrame(tick);
-          counterObserver.unobserve(el);
-        });
-      },
-      { threshold: 0.3 }
-    );
-    counterEls.forEach((el) => counterObserver.observe(el));
-  }
-
-  /* ------------------------------------------------------------------
-     11. Custom Cursor Point Animation (Point only — Desktop Fine Pointer)
-  ------------------------------------------------------------------ */
+  /* 10. Point-Only Custom Cursor (Transform-only scale, zero glow) */
   const cursorDot = document.getElementById("cursorDot");
   const supportsFinePointer =
     window.matchMedia("(pointer: fine)").matches &&
@@ -399,12 +324,17 @@
     let mouseY = window.innerHeight / 2;
     let dotX = mouseX;
     let dotY = mouseY;
+    let currentScale = 1;
+    let isHovering = false;
+    let isClicking = false;
     let rafId = null;
 
     function animateCursorPoint() {
       dotX += (mouseX - dotX) * 0.28;
       dotY += (mouseY - dotY) * 0.28;
-      cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
+      const targetScale = isClicking ? 0.75 : isHovering ? 1.5 : 1;
+      currentScale += (targetScale - currentScale) * 0.25;
+      cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0) scale(${currentScale.toFixed(3)})`;
       rafId = requestAnimationFrame(animateCursorPoint);
     }
 
@@ -420,22 +350,24 @@
     });
 
     document.addEventListener("mousedown", () => {
-      cursorDot.classList.add("is-clicking");
+      isClicking = true;
     });
 
     document.addEventListener("mouseup", () => {
-      cursorDot.classList.remove("is-clicking");
+      isClicking = false;
     });
 
     const interactiveSelector = "a, button, input, select, textarea, .service-card, .project-card, .filter-pill, .faq-trigger";
     document.addEventListener("mouseover", (e) => {
       if (e.target.closest(interactiveSelector)) {
+        isHovering = true;
         cursorDot.classList.add("is-hovering");
       }
     });
 
     document.addEventListener("mouseout", (e) => {
       if (e.target.closest(interactiveSelector)) {
+        isHovering = false;
         cursorDot.classList.remove("is-hovering");
       }
     });

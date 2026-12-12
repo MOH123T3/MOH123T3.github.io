@@ -1,277 +1,252 @@
 /**
- * Structured content for Mohit Panchal — 5-Year Senior Flutter Developer Portfolio.
- * Modeled on the section architecture of bestgastrologist.com.
+ * Structured portfolio data for Mohit Panchal (5+ Years Flutter Developer).
+ * Strictly verified against https://github.com/MOH123T3 and https://linkedin.com/in/mohit-panchal-29270b219.
  */
 window.PORTFOLIO_DATA = {
   profile: {
     name: "Mohit Panchal",
     monogram: "MP",
-    role: "Senior Flutter Developer · 5+ Years",
-    location: "Ahmedabad, India · Remote Worldwide",
+    role: "Flutter developer",
+    location: "Ahmedabad, India",
     github: "https://github.com/MOH123T3",
-    linkedin: "https://linkedin.com/in/mohit-panchal-29270b219",
-    repoCount: "67+"
+    linkedin: "https://linkedin.com/in/mohit-panchal-29270b219"
   },
 
   services: [
     {
       id: "cross-platform",
-      title: "Cross-Platform Mobile Apps",
-      summary: "Single-codebase iOS & Android apps engineered with Flutter 3.x and Dart 3 for native-grade speed.",
+      title: "Cross-platform mobile apps",
+      summary: "Single-codebase iOS and Android applications built with Flutter 3 and Dart 3 for native responsiveness.",
       icon: "smartphone",
       details: [
-        "Unified iOS, Android, and Flutter Web architectures with adaptive Cupertino & Material 3 UI.",
-        "Strict flavor management (dev, staging, prod) and modular package structure for multi-team scaling.",
-        "Support for deep linking (App Links / Universal Links), push notifications, and offline sync."
+        "Unified iOS, Android, and Flutter Web codebases with adaptive Material and Cupertino widgets.",
+        "Separate dev, staging, and production flavors with modular feature packages.",
+        "Deep linking, push notifications, and resilient local state persistence."
       ],
-      stack: ["Flutter 3.24", "Dart 3", "Material 3", "Cupertino"]
+      stack: ["flutter_3", "dart_3", "adaptive_ui"]
     },
     {
       id: "state-architecture",
-      title: "Clean Architecture & State",
-      summary: "Maintainable, testable feature-first codebases built on BLoC, Riverpod, and domain-driven layers.",
+      title: "Clean architecture and state",
+      summary: "Feature-first layers separating UI, domain rules, and data repositories with BLoC or Riverpod.",
       icon: "layers",
       details: [
-        "Feature-first Clean Architecture separating Presentation, Domain, and Data layers.",
-        "Predictable state management using flutter_bloc / hydrated_bloc or Riverpod code generation.",
-        "Automated unit and widget test suites modeled after clean testing patterns."
+        "Feature-first directory layout isolating presentation, domain, and data responsibilities.",
+        "Predictable state transitions using BLoC or Riverpod with immutable sealed states.",
+        "Automated unit and widget test suites structured for fast regression checks."
       ],
-      stack: ["BLoC", "Riverpod", "Freezed", "Unit & Widget Tests"]
+      stack: ["flutter_bloc", "riverpod", "clean_arch"]
     },
     {
       id: "security-native",
-      title: "App Security & Native Lock",
-      summary: "Root/jailbreak detection, device lock authentication, and secure local storage for regulated apps.",
-      icon: "cpu",
+      title: "Runtime security and device lock",
+      summary: "Root/jailbreak detection and native biometric or PIN gates before exposing sensitive screens.",
+      icon: "shield",
       details: [
-        "Root & jailbreak runtime checks inspired by open-source security implementations (flutter-root_jailbreak).",
-        "Native Device Lock, PIN, and biometric authentication access via platform channels (Device-Lock-access).",
-        "Encrypted local SQLite storage, certificate pinning, and obfuscated Dart release builds."
+        "Startup integrity checks for rooted Android and jailbroken iOS devices (flutter-root_jailbreak).",
+        "Native OS lock, PIN, Face ID, and fingerprint verification bridges (Device-Lock-access).",
+        "Encrypted local database storage and obfuscated release builds."
       ],
-      stack: ["Biometrics", "Root/Jailbreak", "Swift", "Kotlin"]
+      stack: ["device_lock", "root_check", "local_auth"]
     },
     {
       id: "offline-calendar",
-      title: "Offline SQL & Scheduling",
-      summary: "Resilient offline-first SQL databases, Syncfusion calendars, and conflict-free background sync.",
-      icon: "cloud",
+      title: "Offline SQLite and scheduling",
+      summary: "Local SQL persistence paired with Syncfusion calendar views that keep working without connectivity.",
+      icon: "database",
       details: [
-        "Offline-first SQL persistence paired with interactive Syncfusion calendar scheduling (SfCalendar).",
-        "Typed REST & GraphQL networking via Dio with automatic token refresh queues.",
-        "Firebase Authentication, Firestore realtime streams, and Cloud Functions integration."
+        "Offline-first SQLite CRUD storage integrated with Syncfusion SfCalendar (SfCalendar repo).",
+        "Typed REST and GraphQL clients using Dio with automatic token refresh.",
+        "Firebase Authentication and Firestore realtime sync across devices."
       ],
-      stack: ["SQLite", "SfCalendar", "Dio", "Firebase"]
+      stack: ["sqflite", "sf_calendar", "firebase"]
     },
     {
       id: "animations-ui",
-      title: "Custom UI & 120fps Motion",
-      summary: "Bespoke design systems, CustomPainter charts, Hero transitions, and Impeller-ready micro-interactions.",
-      icon: "sparkles",
+      title: "Custom UI and 120fps motion",
+      summary: "Figma-accurate theme systems, CustomPainter views, and smooth transitions built for Impeller.",
+      icon: "sliders",
       details: [
-        "Translating Figma component libraries into reusable Flutter theme extensions & tokens.",
-        "Jank-free 60/120fps animations with CustomPainter, Implicit/Explicit controllers, and Rive.",
-        "Accessible, responsive layouts scaling smoothly from compact phones to tablets & foldables."
+        "Design tokens mapped into Flutter ThemeExtension objects for consistent spacing and type.",
+        "CustomPainter charts and lightweight implicit animations without frame drops.",
+        "Responsive layouts tested across compact phones, large Androids, and tablets."
       ],
-      stack: ["Impeller", "CustomPainter", "Rive", "ThemeExtension"]
+      stack: ["impeller", "custom_painter", "theme_ext"]
     },
     {
-      id: "cicd-release",
-      title: "CI/CD & Store Releases",
-      summary: "Zero-stress App Store & Google Play pipelines using Fastlane, Codemagic, GitHub Actions, and Shorebird.",
-      icon: "rocket",
+      id: "testing-qa",
+      title: "Unit and widget testing",
+      summary: "Isolated business-logic tests and widget interaction suites to catch regressions early.",
+      icon: "check",
       details: [
-        "Automated build signing, TestFlight & Play Console internal/production track deployments.",
-        "Over-the-air Dart code push patches via Shorebird for urgent production hotfixes.",
-        "Automated PR gates running dart analyze, dart format, and widget/golden tests."
+        "Unit tests validating repository parsing, validators, and state transitions (testing repo).",
+        "Widget tests asserting form validation, navigation, and edge-case UI states.",
+        "Clean CI gates running dart analyze, formatting, and test suites on every commit."
       ],
-      stack: ["Fastlane", "Codemagic", "GitHub Actions", "Shorebird"]
+      stack: ["flutter_test", "widget_test", "ci_checks"]
     },
     {
-      id: "performance-audit",
-      title: "Performance & Jank Audits",
-      summary: "Deep DevTools profiling to eliminate shader jank, trim APK/IPA size, and stop memory leaks.",
-      icon: "gauge",
+      id: "auth-cloud",
+      title: "Authentication and cloud sync",
+      summary: "Validated email and mobile onboarding backed by Firebase Auth and REST APIs.",
+      icon: "cloud",
       details: [
-        "Frame-time profiling via Flutter DevTools to eliminate unnecessary widget rebuilds and layout passes.",
-        "Isolate offloading for heavy JSON parsing, encryption, and image processing.",
-        "Crashlytics & Sentry observability achieving 99.9%+ crash-free user sessions."
+        "Strict email and phone input validation flows (Login-Screen repository).",
+        "Firebase Authentication setup across Android, iOS, and Flutter Web.",
+        "Structured API error handling and offline retry queues."
       ],
-      stack: ["DevTools", "Isolates", "Sentry", "Crashlytics"]
+      stack: ["firebase_auth", "dio_http", "validators"]
     },
     {
-      id: "migration",
-      title: "App Modernization & Testing",
-      summary: "Upgrading legacy Flutter apps to Dart 3 null-safety with automated unit and widget test suites.",
+      id: "modernization",
+      title: "Null-safety upgrades and audits",
+      summary: "Upgrading older Flutter codebases to Dart 3, modern Gradle toolchains, and cleaner architecture.",
       icon: "refresh",
       details: [
-        "Incremental add-to-app embedding or full rewrites without disrupting active store users.",
-        "Upgrading legacy packages to Dart 3 sound null safety, Android Gradle 8+, and iOS privacy manifests.",
-        "Codebase documentation, widget-to-JSON utilities, and team mentoring."
+        "Migrating legacy packages to Dart 3 sound null safety and Android Gradle 8.",
+        "Profiling widget rebuilds with Flutter DevTools to remove unnecessary layout passes.",
+        "Documenting module boundaries and onboarding checklists for product teams."
       ],
-      stack: ["Dart 3", "Widget Testing", "Mocktail", "Mentoring"]
+      stack: ["dart_3", "devtools", "refactor"]
     }
   ],
 
   projects: [
     {
       id: "sfcalendar",
-      title: "SfCalendar — Offline SQL Scheduling App",
-      category: "saas",
-      year: "Open Source · 3★",
-      metric: "Offline SQLite · Syncfusion Calendar",
+      title: "SfCalendar — Offline SQL scheduling",
+      category: "offline",
+      year: "Open source · 3 stars",
+      metric: "SQLite local persistence",
       repoUrl: "https://github.com/MOH123T3/SfCalendar",
-      gradient: "linear-gradient(135deg, #29306D 0%, #3F4B9E 100%)",
-      summary: "Flutter scheduling & event management module combining Syncfusion SfCalendar with an offline SQLite database for zero-latency local persistence.",
-      stack: ["Flutter", "Dart", "Syncfusion SfCalendar", "SQLite", "Offline-First"],
+      summary: "Flutter scheduling module pairing Syncfusion SfCalendar with an offline SQLite database for zero-latency local reads and writes.",
+      stack: ["sqflite", "syncfusion_calendar", "dart"],
       highlights: [
-        "Full CRUD appointment scheduling backed by local SQLite storage with instant offline responsiveness.",
-        "Custom day/week/month calendar views with clean event color coding and validation.",
-        "Publicly available on GitHub (github.com/MOH123T3/SfCalendar) with 3 stars."
+        "Stores and queries appointments directly in local SQLite without waiting on network round-trips.",
+        "Supports day, week, and month calendar views with event editing and deletion.",
+        "Source code published at github.com/MOH123T3/SfCalendar."
       ]
     },
     {
       id: "device-lock",
-      title: "Device-Lock-access — Native Biometric & PIN Guard",
-      category: "fintech",
-      year: "Open Source · 1★",
-      metric: "Native Security · Device Lock Bridge",
+      title: "Device-Lock-access — Biometric and PIN gate",
+      category: "security",
+      year: "Open source · 1 star",
+      metric: "Native OS lock bridge",
       repoUrl: "https://github.com/MOH123T3/Device-Lock-access",
-      gradient: "linear-gradient(135deg, #234E52 0%, #29306D 100%)",
-      summary: "Security-first Flutter implementation unlocking native OS PIN, pattern, Face ID, and fingerprint verification for sensitive FinTech and enterprise screens.",
-      stack: ["Flutter", "Local Auth", "Native Security", "MethodChannel"],
+      summary: "Native authentication flow unlocking system PIN, pattern, Face ID, and fingerprint verification for protected screens.",
+      stack: ["local_auth", "method_channel", "security"],
       highlights: [
-        "Enforces system-level device lock verification before exposing financial or private records.",
-        "Handles fallback flows cleanly across Android biometric APIs and iOS Face ID / Passcode.",
-        "Open-source reference repository at github.com/MOH123T3/Device-Lock-access."
+        "Gates sensitive financial or profile data behind OS-level biometric or passcode checks.",
+        "Handles Android and iOS fallback states cleanly when biometrics are unavailable.",
+        "Source code published at github.com/MOH123T3/Device-Lock-access."
       ]
     },
     {
       id: "root-jailbreak",
-      title: "flutter-root_jailbreak — Runtime Integrity Shield",
-      category: "fintech",
-      year: "Open Source · 1★",
-      metric: "Root & Jailbreak Detection",
+      title: "flutter-root_jailbreak — Integrity shield",
+      category: "security",
+      year: "Open source · 1 star",
+      metric: "Root and jailbreak check",
       repoUrl: "https://github.com/MOH123T3/flutter-root_jailbreak",
-      gradient: "linear-gradient(135deg, #4B6A14 0%, #29306D 100%)",
-      summary: "Hardened mobile security check detecting rooted Android devices and jailbroken iOS environments prior to session initialization.",
-      stack: ["Flutter", "Android Root Check", "iOS Jailbreak", "App Hardening"],
+      summary: "Runtime startup check detecting rooted Android and jailbroken iOS environments before sensitive sessions initialize.",
+      stack: ["root_detection", "jailbreak_check", "android_ios"],
       highlights: [
-        "Protects payment and enterprise apps against compromised runtime environments.",
-        "Lightweight startup check integrated smoothly into Clean Architecture splash/auth guards.",
-        "Publicly hosted at github.com/MOH123T3/flutter-root_jailbreak."
+        "Flags compromised devices at app startup before tokens or local records are unlocked.",
+        "Integrates cleanly as a splash-screen guard in Clean Architecture projects.",
+        "Source code published at github.com/MOH123T3/flutter-root_jailbreak."
       ]
     },
     {
       id: "nirogi-health",
-      title: "Nirogi & Health Suite — Wellness & Telecare",
-      category: "healthtech",
-      year: "HealthTech · Flutter",
-      metric: "Patient & Workout Tracking",
+      title: "Nirogi and Workout — Health apps",
+      category: "health",
+      year: "Public repos · HealthTech",
+      metric: "Wellness and tracking flows",
       repoUrl: "https://github.com/MOH123T3/nirogi",
-      gradient: "linear-gradient(135deg, #1E3A5F 0%, #557A19 100%)",
-      summary: "Healthcare and fitness mobile experiences (Nirogi & Workout Application) delivering guided routines, appointment flows, and clean patient UX.",
-      stack: ["Flutter", "Dart", "Firebase", "REST APIs", "Custom UI"],
+      summary: "Mobile wellness and fitness applications built with Flutter, structured forms, and responsive layouts across phone sizes.",
+      stack: ["flutter", "firebase", "responsive_ui"],
       highlights: [
-        "Designed intuitive daily wellness and workout progress screens with smooth transitions.",
-        "Integrated authentication, validated forms, and responsive layouts across screen sizes.",
-        "Built across public repositories nirogi and workout_application on GitHub."
+        "Built daily wellness tracking and guided workout flows across nirogi and workout_application.",
+        "Focused on readable typography, clear form validation, and smooth route transitions.",
+        "Source code available at github.com/MOH123T3/nirogi."
       ]
     },
     {
       id: "testing-suite",
-      title: "Flutter Unit & Widget Testing Blueprint",
-      category: "saas",
-      year: "Open Source · 1★",
-      metric: "Automated Unit & Widget QA",
+      title: "testing — Unit and widget QA blueprint",
+      category: "testing",
+      year: "Open source · 1 star",
+      metric: "Automated unit and widget tests",
       repoUrl: "https://github.com/MOH123T3/testing",
-      gradient: "linear-gradient(135deg, #2C3E50 0%, #3E5485 100%)",
-      summary: "Structured Flutter testing repository demonstrating isolated unit tests, widget interaction verification, and CI-ready assertions.",
-      stack: ["Flutter Test", "Unit Testing", "Widget Testing", "Dart 3"],
+      summary: "Reference Flutter testing codebase covering isolated unit assertions and interactive widget tree verification.",
+      stack: ["flutter_test", "unit_tests", "widget_tests"],
       highlights: [
-        "Verifies state transitions, form validation, and widget tree rendering without manual QA bottlenecks.",
-        "Establishes clean test patterns adaptable to BLoC and Riverpod production apps.",
-        "Publicly accessible at github.com/MOH123T3/testing."
+        "Demonstrates isolated unit tests for business logic alongside pumped widget interaction tests.",
+        "Establishes repeatable QA patterns suited for CI pipelines and BLoC/Riverpod apps.",
+        "Source code published at github.com/MOH123T3/testing."
       ]
     },
     {
       id: "firebase-auth-flow",
-      title: "Firebase & Validated Auth Architecture",
-      category: "ecommerce",
-      year: "Open Source · 1★",
-      metric: "Email, Mobile & Cloud Auth",
+      title: "Login-Screen and Firebase Auth",
+      category: "testing",
+      year: "Open source · 1 star",
+      metric: "Validated email and phone auth",
       repoUrl: "https://github.com/MOH123T3/Login-Screen",
-      gradient: "linear-gradient(135deg, #3D348B 0%, #29306D 100%)",
-      summary: "Production-ready authentication workflows pairing validated email/mobile login UI with Firebase Auth and web/mobile cloud sync.",
-      stack: ["Flutter", "Firebase Auth", "Form Validation", "Flutter Web"],
+      summary: "Validated email and mobile sign-in screens paired with multi-platform Firebase Authentication setups.",
+      stack: ["firebase_auth", "form_validation", "flutter_web"],
       highlights: [
-        "Strict regex & edge-case validation for both email and mobile number onboarding.",
-        "Multi-platform Firebase setup covering Android, iOS, and Flutter Web targets.",
-        "Backed by Login-Screen, Firebase, and firebase_authentication repositories."
+        "Validates email and mobile number inputs with clear inline error states.",
+        "Paired with Firebase and Add-Firebase-to-your-web-app repositories for mobile and web.",
+        "Source code published at github.com/MOH123T3/Login-Screen."
       ]
     }
   ],
 
   timeline: [
     {
-      period: "2024 – PRESENT",
-      role: "Senior Flutter Developer",
-      company: "Ahmedabad · Production Apps & Architecture",
-      summary: "Architecting scalable Flutter 3.x apps with Clean Architecture, BLoC/Riverpod, runtime security (root/device-lock), and CI/CD pipelines."
+      period: "2024 – 2026",
+      role: "Senior Flutter developer",
+      context: "Ahmedabad · Architecture and production apps",
+      summary: "Designing feature-first Flutter 3 codebases with BLoC/Riverpod, offline SQLite sync, and native security checks."
     },
     {
       period: "2023 – 2024",
-      role: "Flutter Engineer (5-Year Track)",
-      company: "Cross-Platform Mobile & Web Products",
-      summary: "Delivered offline-first SQLite modules, Firebase realtime suites, and high-frame-rate custom UI systems for consumer & health apps."
+      role: "Flutter engineer",
+      context: "Cross-platform mobile and web",
+      summary: "Delivered scheduling calendars, Firebase realtime suites, and responsive UI systems across iOS, Android, and Web."
     },
     {
       period: "2022 – 2023",
-      role: "Mobile Application Developer",
-      company: "Native Bridges, Testing & Auth Systems",
-      summary: "Built automated unit/widget test suites, biometric device-lock integrations, and validated multi-factor onboarding flows."
+      role: "Mobile application developer",
+      context: "Security, testing, and auth",
+      summary: "Built automated unit and widget test suites, native device-lock bridges, and validated multi-factor login flows."
     },
     {
       period: "2021 – 2022",
-      role: "Flutter Developer",
-      company: "Foundations & Open-Source Shipping",
-      summary: "Started shipping Dart & Flutter applications in Ahmedabad—growing to 67+ repositories across utilities, weather, health, and calendar tools."
+      role: "Flutter developer",
+      context: "Foundations and open source",
+      summary: "Started shipping Dart and Flutter projects from Ahmedabad, building up to 67+ public repositories on GitHub."
     }
   ],
 
   faqs: [
     {
-      q: "How does Mohit Panchal structure large-scale Flutter apps for long-term maintainability?",
-      a: "I use a feature-first Clean Architecture approach: each feature owns its presentation (widgets + BLoC/Riverpod controllers), domain (entities & use cases), and data (repositories + DTOs) layers. Combined with Dart 3 sealed classes and automated unit/widget tests, teams ship faster with fewer regressions."
+      q: "How do you structure large Flutter codebases for long-term maintenance?",
+      a: "I organize code into feature-first Clean Architecture modules where each feature owns its presentation (widgets and BLoC or Riverpod state), domain use cases, and data repositories. Combined with Dart 3 sealed classes and unit/widget tests, teams can add features independently without breaking existing flows."
     },
     {
-      q: "Do you handle mobile security and native iOS/Android device integrations?",
-      a: "Yes. My open-source and production work includes root/jailbreak detection (flutter-root_jailbreak), native Device Lock & biometric verification (Device-Lock-access), and custom MethodChannel bridges for hardware and OS capabilities."
+      q: "How do you handle mobile security and native OS features in Flutter?",
+      a: "My open-source repositories cover runtime root and jailbreak checks (flutter-root_jailbreak) as well as native OS device lock, PIN, and biometric authentication (Device-Lock-access). When a project needs platform-specific behavior, I bridge directly to Swift and Kotlin via MethodChannel or Pigeon."
     },
     {
-      q: "Can you build offline-first Flutter apps that sync reliably without internet?",
-      a: "Absolutely. As demonstrated in my SfCalendar SQLite architecture, I design local SQLite/Drift databases with structured schema migrations and conflict-safe sync queues so users never lose data offline."
+      q: "Can you build offline-first Flutter apps that work reliably without connectivity?",
+      a: "Yes. Using local SQLite persistence—as demonstrated in my SfCalendar repository—screens read and write immediately to local storage and reconcile with REST or Firebase backends once connectivity returns."
     },
     {
-      q: "Are you available for full-time Senior Flutter roles or remote freelance contracts?",
-      a: "Yes! Based in Ahmedabad, India, I collaborate with product teams locally and remotely worldwide (EU, UK, US, and APAC timezones) on senior full-time roles, MVP builds, and codebase audits."
-    }
-  ],
-
-  testimonials: [
-    {
-      quote: "Mohit brings 5 years of genuine production Flutter depth—from clean BLoC architecture to native biometric lock and root-detection hardening.",
-      author: "Product Engineering Lead",
-      role: "FinTech Mobile Platform"
-    },
-    {
-      quote: "His offline-first SQLite and calendar architecture eliminated sync bugs completely. Reliable delivery, clean code, and great attention to UI detail.",
-      author: "Founder & CTO",
-      role: "HealthTech Startup, Ahmedabad"
-    },
-    {
-      quote: "Fast communicator with strong automated unit and widget testing discipline. Mohit owns features end-to-end all the way through store approval.",
-      author: "Senior Technical Manager",
-      role: "Cross-Platform SaaS Team"
+      q: "Are you available for full-time roles or remote Flutter consulting?",
+      a: "I am based in Ahmedabad, India and open to senior Flutter developer roles, long-term product builds, and codebase audits locally or remotely across overlapping global timezones."
     }
   ],
 
@@ -279,27 +254,25 @@ window.PORTFOLIO_DATA = {
     {
       id: "impeller-jank",
       tag: "Performance",
-      readTime: "6 min read",
-      date: "Nov 2026",
-      title: "Eliminating Frame Drops in Flutter 3.24: Practical DevTools & Impeller Patterns",
-      excerpt: "How isolating heavy JSON parsing, avoiding unnecessary Opacity layers, and scoping BlocBuilder rebuilds keeps complex feeds locked at 120fps.",
+      date: "November 2026",
+      title: "Keeping Flutter feeds responsive with Isolates and scoped rebuilds",
+      excerpt: "Practical habits for keeping frame times smooth: offloading JSON decoding, avoiding expensive Opacity layers, and scoping BlocBuilder.",
       body: [
-        "Even with Flutter's Impeller renderer eliminating first-run shader compilation jank, UI thread spikes still happen when business logic, oversized images, or un-scoped state rebuilds crowd the 8.3ms budget on 120Hz displays.",
-        "In production apps, my first three wins are always: (1) moving large payload decoding and cryptographic hashing into Isolate.run(), (2) replacing widget-tree Opacity animations with FadeTransition or color alpha tweening, and (3) enforcing buildWhen / select selectors so list items never rebuild when sibling state mutates.",
-        "Pairing these habits with automated frame-time benchmarks in CI ensures performance regressions are caught before a build ever reaches TestFlight."
+        "Even with Flutter's Impeller renderer eliminating first-run shader compilation jank, UI thread spikes still happen when business logic, oversized images, or un-scoped state rebuilds crowd the frame budget.",
+        "Three reliable fixes in production apps are moving heavy payload parsing into Isolate.run(), replacing widget-tree Opacity animations with FadeTransition or alpha color tweens, and scoping buildWhen or Riverpod select calls so sibling widgets stay static.",
+        "Pairing these habits with Flutter DevTools timeline checks keeps scrolling predictable across both flagship and mid-range Android devices."
       ]
     },
     {
       id: "security-testing-flutter",
       tag: "Security & QA",
-      readTime: "7 min read",
-      date: "Oct 2026",
-      title: "Hardening Production Flutter Apps: Root Checks, Device Lock & Widget Testing",
-      excerpt: "Practical lessons from building flutter-root_jailbreak, Device-Lock-access, and automated Flutter unit/widget test suites.",
+      date: "October 2026",
+      title: "Combining root checks, device lock, and widget tests in production apps",
+      excerpt: "Lessons from implementing flutter-root_jailbreak, Device-Lock-access, and isolated Flutter unit and widget test suites.",
       body: [
-        "Shipping a visually polished Flutter app is only half the job—production FinTech and HealthTech apps also require runtime integrity and automated regression protection.",
-        "Combining native device-lock authentication (Face ID, fingerprint, and OS PIN fallback) with root/jailbreak detection ensures sensitive screens remain gated even on compromised devices.",
-        "Backing those flows with isolated unit and widget tests keeps every release predictable as the codebase scales past dozens of screens."
+        "A polished UI is only half of a production release. Financial, healthcare, and enterprise apps also need runtime device integrity and automated regression protection.",
+        "Pairing OS device-lock authentication (Face ID, fingerprint, and PIN fallback) with startup root/jailbreak checks ensures private records remain gated on compromised devices.",
+        "Backing those authentication and validation flows with isolated unit and widget tests keeps every subsequent release predictable."
       ]
     }
   ]
