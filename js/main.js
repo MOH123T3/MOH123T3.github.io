@@ -300,8 +300,7 @@
     }
 
     try {
-      const target = atob("ODEyODg5MTltcEBnbWFpbC5jb20=");
-      const response = await fetch(`https://formsubmit.co/ajax/${target}`, {
+      const response = await fetch("https://formsubmit.co/ajax/d76be7b0f7ff480007fa22eb0a67f247", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
