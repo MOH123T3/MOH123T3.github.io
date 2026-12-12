@@ -129,59 +129,42 @@
             </ul>
           </div>
 
-          <!-- Code-Built Real Flutter Product Preview (SfCalendar + Device Security) -->
+          <!-- Developer Code Portal PC Image + Live Animated Code Overlay -->
           <div class="hero__visual reveal">
             <div class="hero__visual-top">
-              <span class="mono-tag mono-tag--dark">package:mohit_flutter_suite</span>
-              <span class="mono-meta">iOS · Android · Web</span>
+              <span class="mono-tag mono-tag--dark">portal://mohit.flutter.dev</span>
+              <span class="mono-meta">Dart 3 · Flutter 3</span>
             </div>
 
-            <div class="device-frame" aria-label="Flutter application preview combining SfCalendar offline SQL and security checks">
-              <div class="device-frame__bar">
-                <span class="device-frame__title">SfCalendar · SQLite</span>
-                <span class="mono-tag">Local DB synced</span>
-              </div>
-
-              <div class="device-schedule">
-                <div class="schedule-row schedule-row--active">
-                  <div>
-                    <strong>09:30</strong>
-                    <span>Architecture review</span>
+            <div class="pc-stage" aria-label="Developer code portal displayed on a desktop PC monitor">
+              <img
+                src="assets/dev-portal-pc.jpg"
+                width="1152"
+                height="864"
+                alt="Desktop PC monitor and mechanical keyboard displaying Mohit Panchal's Flutter developer code portal"
+                class="pc-stage__img"
+              />
+              <div class="pc-screen-overlay" id="pcCodePortal">
+                <div class="portal-topbar">
+                  <div class="portal-tabs" role="tablist" aria-label="Code portal files">
+                    <button class="portal-tab is-active" data-file="main" role="tab" aria-selected="true">main.dart</button>
+                    <button class="portal-tab" data-file="bloc" role="tab" aria-selected="false">auth_bloc.dart</button>
+                    <button class="portal-tab" data-file="security" role="tab" aria-selected="false">security.dart</button>
                   </div>
-                  <span class="mono-meta-light">Offline ready</span>
+                  <span class="portal-status">67 repos</span>
                 </div>
-                <div class="schedule-row">
-                  <div>
-                    <strong>13:00</strong>
-                    <span>SQLite schema migration</span>
-                  </div>
-                  <span class="mono-meta-light">sqflite</span>
-                </div>
-                <div class="schedule-row">
-                  <div>
-                    <strong>16:30</strong>
-                    <span>Widget test suite run</span>
-                  </div>
-                  <span class="mono-meta-light">flutter test</span>
-                </div>
-              </div>
-
-              <div class="device-checks">
-                <div class="device-check">
-                  <span>Device-Lock-access</span>
-                  <strong>PIN / Biometric</strong>
-                </div>
-                <div class="device-check">
-                  <span>Root &amp; Jailbreak</span>
-                  <strong>Integrity OK</strong>
+                <pre class="portal-code" id="portalCodeDisplay" aria-live="polite"></pre>
+                <div class="portal-footer">
+                  <span>flutter test · all passed</span>
+                  <span id="portalActiveBranch">main · 60fps</span>
                 </div>
               </div>
             </div>
 
             <div class="hero__visual-footer">
               <div>
-                <span class="mono-meta">Core stack</span>
-                <p>Dart 3 · Flutter 3 · BLoC · Riverpod · SQLite · Firebase</p>
+                <span class="mono-meta">Developer portal</span>
+                <p>Flutter 3 · BLoC · Riverpod · SQLite · Native Security</p>
               </div>
             </div>
           </div>

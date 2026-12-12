@@ -421,4 +421,102 @@
       }
     });
   }
+
+  /* ------------------------------------------------------------------
+     11. Developer Code Portal PC Screen Animation
+  ------------------------------------------------------------------ */
+  const portalEl = document.getElementById("pcCodePortal");
+  const portalCodeDisplay = document.getElementById("portalCodeDisplay");
+  const portalBranch = document.getElementById("portalActiveBranch");
+
+  const PORTAL_FILES = {
+    main: {
+      branch: "main · flutter 3.24",
+      lines: [
+        `<span class="portal-cm">// Mohit Panchal · Clean Architecture</span>`,
+        `<span class="portal-kw">void</span> <span class="portal-fn">main</span>() <span class="portal-kw">async</span> {`,
+        `  <span class="portal-kw">await</span> <span class="portal-fn">SecurityGuard</span>.verify();`,
+        `  <span class="portal-kw">final</span> db = <span class="portal-kw">await</span> <span class="portal-fn">LocalSql</span>.open();`,
+        `  <span class="portal-fn">runApp</span>(<span class="portal-fn">PortfolioApp</span>(db: db));`,
+        `}`
+      ]
+    },
+    bloc: {
+      branch: "feat/bloc · dart 3",
+      lines: [
+        `<span class="portal-kw">class</span> <span class="portal-fn">AuthBloc</span> <span class="portal-kw">extends</span> Bloc&lt;Ev, St&gt; {`,
+        `  <span class="portal-fn">AuthBloc</span>(<span class="portal-kw">this</span>._repo) : <span class="portal-kw">super</span>(Idle()) {`,
+        `    <span class="portal-fn">on</span>&lt;SignIn&gt;((e, emit) <span class="portal-kw">async</span> {`,
+        `      <span class="portal-kw">final</span> ok = <span class="portal-kw">await</span> _repo.<span class="portal-fn">login</span>(e);`,
+        `      <span class="portal-fn">emit</span>(ok ? Ready() : Failed());`,
+        `    });`
+      ]
+    },
+    security: {
+      branch: "sec/device-lock · verified",
+      lines: [
+        `<span class="portal-cm">// Device-Lock & Root/Jailbreak</span>`,
+        `<span class="portal-kw">Future</span>&lt;bool&gt; <span class="portal-fn">canUnlock</span>() <span class="portal-kw">async</span> {`,
+        `  <span class="portal-kw">final</span> rooted = <span class="portal-kw">await</span> <span class="portal-fn">RootCheck</span>.isUnsafe;`,
+        `  <span class="portal-kw">if</span> (rooted) <span class="portal-kw">return false</span>;`,
+        `  <span class="portal-kw">return</span> <span class="portal-fn">DeviceLock</span>.<span class="portal-fn">authenticate</span>();`,
+        `}`
+      ]
+    }
+  };
+
+  if (portalEl && portalCodeDisplay) {
+    const fileKeys = Object.keys(PORTAL_FILES);
+    let activeIndex = 0;
+    let cycleTimer = null;
+    const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    function renderPortalFile(key) {
+      const file = PORTAL_FILES[key];
+      if (!file) return;
+
+      portalEl.querySelectorAll(".portal-tab").forEach((tab) => {
+        const match = tab.dataset.file === key;
+        tab.classList.toggle("is-active", match);
+        tab.setAttribute("aria-selected", match ? "true" : "false");
+      });
+
+      if (portalBranch) {
+        portalBranch.textContent = file.branch;
+      }
+
+      portalCodeDisplay.innerHTML = file.lines
+        .map((line, i) => {
+          const isLast = i === file.lines.length - 1;
+          const caret = isLast ? `<span class="portal-caret" aria-hidden="true"></span>` : "";
+          const delay = reduceMotion ? 0 : i * 65;
+          return `<span class="portal-line" style="animation-delay:${delay}ms">${line}${caret}</span>`;
+        })
+        .join("");
+    }
+
+    function startPortalCycle() {
+      if (reduceMotion) return;
+      clearInterval(cycleTimer);
+      cycleTimer = setInterval(() => {
+        activeIndex = (activeIndex + 1) % fileKeys.length;
+        renderPortalFile(fileKeys[activeIndex]);
+      }, 4500);
+    }
+
+    portalEl.addEventListener("click", (e) => {
+      const tab = e.target.closest(".portal-tab");
+      if (!tab) return;
+      const key = tab.dataset.file;
+      const idx = fileKeys.indexOf(key);
+      if (idx !== -1) {
+        activeIndex = idx;
+        renderPortalFile(key);
+        startPortalCycle();
+      }
+    });
+
+    renderPortalFile(fileKeys[0]);
+    startPortalCycle();
+  }
 })();
