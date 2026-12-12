@@ -1232,6 +1232,17 @@ h4 {
   display: block;
 }
 
+.form-feedback--error {
+  background-color: #FBEAEA;
+  color: #7A1F1F;
+  border-color: rgba(122, 31, 31, 0.25);
+}
+
+.btn-primary:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */

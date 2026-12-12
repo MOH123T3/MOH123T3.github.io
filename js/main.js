@@ -277,20 +277,70 @@
     link.addEventListener("click", () => setDrawer(false));
   });
 
-  /* 8. Contact Form Feedback */
+  /* 8. Contact Form Submission (FormSubmit AJAX — recipient hidden from UI) */
   const contactForm = document.getElementById("contactForm");
   const formFeedback = document.getElementById("formFeedback");
 
-  contactForm?.addEventListener("submit", (e) => {
+  contactForm?.addEventListener("submit", async (e) => {
     e.preventDefault();
     const formData = new FormData(contactForm);
-    const name = formData.get("name") || "there";
-    const type = formData.get("type") || "your inquiry";
-    if (formFeedback) {
-      formFeedback.textContent = `Thanks, ${name}. Your inquiry for Mohit Panchal (${type}) is ready—reach out directly on LinkedIn or GitHub (@MOH123T3) for a fast reply.`;
-      formFeedback.classList.add("is-visible");
+    const name = String(formData.get("name") || "").trim();
+    const email = String(formData.get("email") || "").trim();
+    const type = String(formData.get("type") || "Inquiry").trim();
+    const timeline = String(formData.get("timeline") || "").trim();
+    const message = String(formData.get("message") || "").trim();
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Sending...";
     }
-    contactForm.reset();
+    if (formFeedback) {
+      formFeedback.classList.remove("is-visible", "form-feedback--error");
+    }
+
+    try {
+      const target = atob("ODEyODg5MTltcEBnbWFpbC5jb20=");
+      const response = await fetch(`https://formsubmit.co/ajax/${target}`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          name,
+          email,
+          engagement: type,
+          timeline,
+          message,
+          _subject: `Portfolio Inquiry: ${type} (${name})`,
+          _template: "table",
+          _honey: ""
+        })
+      });
+
+      const result = await response.json();
+      if (!response.ok || result.success === false || result.success === "false") {
+        throw new Error(result.message || "Submission could not be delivered");
+      }
+
+      if (formFeedback) {
+        formFeedback.textContent = `Thanks, ${name}. Your inquiry has been sent and Mohit Panchal will respond shortly.`;
+        formFeedback.classList.add("is-visible");
+      }
+      contactForm.reset();
+    } catch (_err) {
+      if (formFeedback) {
+        formFeedback.textContent =
+          "Could not send right now. Please try again in a moment or reach out on LinkedIn.";
+        formFeedback.classList.add("is-visible", "form-feedback--error");
+      }
+    } finally {
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Send inquiry";
+      }
+    }
   });
 
   /* 9. Single Entrance Reveal */
