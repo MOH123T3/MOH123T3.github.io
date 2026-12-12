@@ -13,6 +13,8 @@
 html {
   scroll-behavior: smooth;
   font-size: 16px;
+  overflow-x: hidden;
+  max-width: 100%;
 }
 
 body {
@@ -24,6 +26,7 @@ body {
   line-height: 1.7;
   -webkit-font-smoothing: antialiased;
   overflow-x: hidden;
+  max-width: 100%;
 }
 
 img,
@@ -329,10 +332,11 @@ h3 {
   width: 44px;
   height: 44px;
   border-radius: 50%;
-  background-color: var(--color-secondary);
-  color: var(--color-primary);
+  background-color: var(--color-accent);
+  color: var(--color-white);
   align-items: center;
   justify-content: center;
+  flex-shrink: 0;
 }
 
 /* ==========================================================================
@@ -431,7 +435,7 @@ h3 {
 
 /* Stylized Interactive Flutter Phone Preview inside Hero */
 .flutter-phone {
-  width: 268px;
+  width: min(268px, 100%);
   background: #FBF6F2;
   color: var(--color-text);
   border-radius: 34px;
@@ -1609,76 +1613,55 @@ h3 {
 }
 
 /* ==========================================================================
-   Custom Cursor Pointer Animation (Fine pointer / desktop only)
+   Custom Cursor Point Animation (Point only — fine pointer / desktop)
    ========================================================================== */
-.cursor-dot,
-.cursor-ring {
+.cursor-dot {
   position: fixed;
   top: 0;
   left: 0;
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  margin-top: -5px;
+  border-radius: 50%;
+  background-color: var(--color-accent);
+  box-shadow: 0 0 0 0 rgba(119, 159, 36, 0.25);
   pointer-events: none;
   z-index: 9999;
   opacity: 0;
   will-change: transform, opacity;
+  transition: width 0.2s var(--ease-smooth), height 0.2s var(--ease-smooth), margin 0.2s var(--ease-smooth), background-color 0.2s ease, box-shadow 0.22s ease, opacity 0.2s ease;
 }
 
-.cursor-dot {
-  width: 8px;
-  height: 8px;
-  margin-left: -4px;
-  margin-top: -4px;
-  border-radius: 50%;
-  background-color: var(--color-accent);
-  transition: transform 0.15s ease-out, background-color 0.2s ease, opacity 0.2s ease;
-}
-
-.cursor-ring {
-  width: 34px;
-  height: 34px;
-  margin-left: -17px;
-  margin-top: -17px;
-  border-radius: 50%;
-  border: 1.5px solid rgba(41, 48, 109, 0.48);
-  background-color: rgba(119, 159, 36, 0.04);
-  transition: width 0.24s var(--ease-smooth), height 0.24s var(--ease-smooth), margin 0.24s var(--ease-smooth), border-color 0.24s ease, background-color 0.24s ease, opacity 0.2s ease;
-}
-
-body.has-custom-cursor .cursor-dot.is-active,
-body.has-custom-cursor .cursor-ring.is-active {
+body.has-custom-cursor .cursor-dot.is-active {
   opacity: 1;
 }
 
-.cursor-ring.is-hovering {
-  width: 52px;
-  height: 52px;
-  margin-left: -26px;
-  margin-top: -26px;
-  border-color: var(--color-accent);
-  background-color: rgba(119, 159, 36, 0.12);
-}
-
 .cursor-dot.is-hovering {
-  transform: scale(1.35);
+  width: 16px;
+  height: 16px;
+  margin-left: -8px;
+  margin-top: -8px;
   background-color: var(--color-primary);
+  box-shadow: 0 0 0 6px rgba(119, 159, 36, 0.22);
 }
 
-.cursor-ring.is-clicking {
-  width: 26px;
-  height: 26px;
-  margin-left: -13px;
-  margin-top: -13px;
-  background-color: rgba(41, 48, 109, 0.16);
+.cursor-dot.is-clicking {
+  width: 7px;
+  height: 7px;
+  margin-left: -3.5px;
+  margin-top: -3.5px;
+  background-color: var(--color-accent);
 }
 
 @media (pointer: coarse), (prefers-reduced-motion: reduce) {
-  .cursor-dot,
-  .cursor-ring {
+  .cursor-dot {
     display: none !important;
   }
 }
 
 /* ==========================================================================
-   Responsive Breakpoints
+   Responsive Breakpoints (Tablet & Mobile View)
    ========================================================================== */
 @media (max-width: 1120px) {
   .services-grid,
@@ -1715,10 +1698,13 @@ body.has-custom-cursor .cursor-ring.is-active {
   .facts-banner,
   .blog-grid {
     grid-template-columns: 1fr;
+    gap: 24px;
   }
 
   .hero__visual-card {
-    min-height: 500px;
+    min-height: auto;
+    padding: 26px;
+    gap: 20px;
   }
 
   .faq-sticky-card {
@@ -1732,8 +1718,121 @@ body.has-custom-cursor .cursor-ring.is-active {
 
 @media (max-width: 640px) {
   :root {
-    --radius-section: 28px;
-    --section-gap: 48px;
+    --gutter-page: 14px;
+    --radius-section: 26px;
+    --radius-card: 18px;
+    --section-gap: 44px;
+  }
+
+  .top-utility {
+    font-size: 0.78rem;
+    border-radius: 0 0 16px 16px;
+  }
+
+  .top-utility__inner {
+    padding: 10px 14px;
+    gap: 8px 14px;
+  }
+
+  .top-utility__links {
+    gap: 8px 14px;
+  }
+
+  .site-header {
+    top: 8px;
+    margin-top: 10px;
+  }
+
+  .navbar {
+    padding: 10px 14px;
+    gap: 12px;
+  }
+
+  .brand {
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .brand__mark {
+    width: 38px;
+    height: 38px;
+    font-size: 1.05rem;
+  }
+
+  .brand__name {
+    font-size: 1.04rem;
+  }
+
+  .brand__sub {
+    font-size: 0.68rem;
+  }
+
+  .hero {
+    margin-top: 16px;
+  }
+
+  .hero__content-card {
+    padding: 24px 20px;
+  }
+
+  .hero__lead {
+    font-size: 0.96rem;
+  }
+
+  .hero__cta-row {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    margin: 22px 0 24px;
+  }
+
+  .hero__cta-row .btn-pill {
+    width: 100%;
+  }
+
+  .hero__visual-card {
+    padding: 22px 18px;
+  }
+
+  .flutter-phone {
+    transform: none;
+  }
+
+  .hero__floating-card {
+    grid-template-columns: 1fr;
+    padding: 18px;
+    gap: 12px;
+  }
+
+  .rating-strip {
+    padding: 16px 18px;
+  }
+
+  .about-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .about-visual {
+    padding: 18px 14px;
+  }
+
+  .architecture-card {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+
+  .arch-layer {
+    flex-wrap: wrap;
+    padding: 12px 14px;
+  }
+
+  .services-panel {
+    padding: 32px 16px;
+  }
+
+  .section-header-center {
+    margin-bottom: 28px;
   }
 
   .services-grid,
@@ -1744,9 +1843,144 @@ body.has-custom-cursor .cursor-ring.is-active {
   .contact-form,
   .footer-columns {
     grid-template-columns: 1fr;
+    gap: 16px;
   }
 
-  .top-utility__inner {
-    padding: 10px 16px;
+  .service-card,
+  .domain-card,
+  .timeline-card,
+  .blog-card {
+    padding: 22px 18px;
+  }
+
+  .services-footer-cta {
+    padding: 20px 18px;
+  }
+
+  .services-footer-cta .btn-pill {
+    width: 100%;
+  }
+
+  .why-item {
+    padding: 18px 16px;
+    gap: 14px;
+  }
+
+  .impact-dark-card {
+    padding: 28px 20px;
+  }
+
+  .impact-stats {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .projects-toolbar {
+    align-items: flex-start;
+  }
+
+  .filter-pills {
+    width: 100%;
+  }
+
+  .filter-pill {
+    padding: 8px 14px;
+    font-size: 0.82rem;
+  }
+
+  .project-card__cover {
+    height: 168px;
+    padding: 18px;
+  }
+
+  .project-card__body {
+    padding: 20px 18px;
+  }
+
+  .facts-banner {
+    padding: 28px 20px;
+    gap: 20px;
+  }
+
+  .faq-sticky-card {
+    padding: 26px 20px;
+  }
+
+  .faq-trigger {
+    padding: 16px 18px;
+    font-size: 1.04rem;
+  }
+
+  .faq-answer__inner {
+    padding: 0 18px 18px;
+  }
+
+  .testimonials-panel {
+    padding: 28px 18px;
+  }
+
+  .testimonial-card {
+    padding: 22px 18px;
+  }
+
+  .contact-panel {
+    padding: 22px 16px;
+    gap: 24px;
+  }
+
+  .contact-visual {
+    padding: 24px 18px;
+    border-radius: 20px;
+  }
+
+  .contact-form input,
+  .contact-form select {
+    height: 52px;
+  }
+
+  .contact-form button[type="submit"] {
+    width: 100%;
+  }
+
+  .footer-card {
+    padding: 32px 20px 24px;
+  }
+
+  .footer-top-cta {
+    padding-bottom: 28px;
+  }
+
+  .footer-phones {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .footer-phones .btn-pill {
+    width: 100%;
+  }
+
+  .footer-columns {
+    padding: 28px 0 24px;
+    gap: 24px;
+  }
+
+  .modal-box {
+    padding: 26px 20px;
+    border-radius: 22px;
+  }
+
+  .modal-box h2 {
+    padding-right: 42px;
+    font-size: 1.55rem;
+  }
+
+  .mobile-drawer {
+    padding: 24px 20px;
+    overflow-y: auto;
+  }
+
+  .mobile-drawer__links {
+    gap: 16px;
+    font-size: 1.45rem;
   }
 }

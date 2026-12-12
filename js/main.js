@@ -386,63 +386,57 @@
   }
 
   /* ------------------------------------------------------------------
-     11. Custom Cursor Pointer Animation (Desktop Fine Pointer)
+     11. Custom Cursor Point Animation (Point only — Desktop Fine Pointer)
   ------------------------------------------------------------------ */
   const cursorDot = document.getElementById("cursorDot");
-  const cursorRing = document.getElementById("cursorRing");
   const supportsFinePointer =
     window.matchMedia("(pointer: fine)").matches &&
     !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  if (cursorDot && cursorRing && supportsFinePointer) {
+  if (cursorDot && supportsFinePointer) {
     document.body.classList.add("has-custom-cursor");
     let mouseX = window.innerWidth / 2;
     let mouseY = window.innerHeight / 2;
-    let ringX = mouseX;
-    let ringY = mouseY;
+    let dotX = mouseX;
+    let dotY = mouseY;
     let rafId = null;
 
-    function animateCursor() {
-      ringX += (mouseX - ringX) * 0.16;
-      ringY += (mouseY - ringY) * 0.16;
-      cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
-      cursorRing.style.transform = `translate3d(${ringX}px, ${ringY}px, 0)`;
-      rafId = requestAnimationFrame(animateCursor);
+    function animateCursorPoint() {
+      dotX += (mouseX - dotX) * 0.28;
+      dotY += (mouseY - dotY) * 0.28;
+      cursorDot.style.transform = `translate3d(${dotX}px, ${dotY}px, 0)`;
+      rafId = requestAnimationFrame(animateCursorPoint);
     }
 
     document.addEventListener("mousemove", (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
       cursorDot.classList.add("is-active");
-      cursorRing.classList.add("is-active");
-      if (!rafId) animateCursor();
+      if (!rafId) animateCursorPoint();
     });
 
     document.addEventListener("mouseleave", () => {
       cursorDot.classList.remove("is-active");
-      cursorRing.classList.remove("is-active");
     });
 
     document.addEventListener("mousedown", () => {
-      cursorRing.classList.add("is-clicking");
+      cursorDot.classList.add("is-clicking");
     });
 
     document.addEventListener("mouseup", () => {
-      cursorRing.classList.remove("is-clicking");
+      cursorDot.classList.remove("is-clicking");
     });
 
     const interactiveSelector = "a, button, input, select, textarea, .service-card, .project-card, .filter-pill, .faq-trigger";
     document.addEventListener("mouseover", (e) => {
       if (e.target.closest(interactiveSelector)) {
         cursorDot.classList.add("is-hovering");
-        cursorRing.classList.add("is-hovering");
       }
     });
 
     document.addEventListener("mouseout", (e) => {
       if (e.target.closest(interactiveSelector)) {
         cursorDot.classList.remove("is-hovering");
-        cursorRing.classList.remove("is-hovering");
       }
     });
   }
